@@ -1,0 +1,121 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #d8dce3;
+    font-family: Arial, sans-serif;
+}
+
+/* Cuerpo de la calculadora */
+main {
+    width: 340px;
+    padding: 22px;
+    background: linear-gradient(145deg, #414957, #252c37);
+    border-radius: 24px;
+    border: 2px solid #596273;
+    box-shadow:
+        12px 15px 25px rgba(0, 0, 0, 0.25),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.12);
+}
+
+/* Pantalla LCD */
+#display {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 85px;
+    margin-bottom: 22px;
+    padding: 15px;
+    overflow: hidden;
+
+    background: #c7d5bd;
+    color: #26352a;
+    border: 5px solid #1d232c;
+    border-radius: 9px;
+
+    font-family: "Courier New", monospace;
+    font-size: 2.3rem;
+    font-weight: bold;
+
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Distribución */
+.container_buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+}
+
+/* Botones generales */
+button {
+    height: 62px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #f4f5f7, #c9ced6);
+    color: #252b35;
+
+    font-size: 1.35rem;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 #9299a4,
+        0 7px 9px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #9299a4;
+}
+
+/* Operaciones */
+button[data-operation] {
+    background: linear-gradient(145deg, #f5a742, #d77b1c);
+    color: white;
+    box-shadow: 0 5px 0 #995315;
+}
+
+/* Limpiar */
+button.clear {
+    background: linear-gradient(145deg, #e85d5d, #b83232);
+    color: white;
+    box-shadow: 0 5px 0 #812525;
+}
+
+/* Borrar */
+button[data-action="delete"] {
+    background: linear-gradient(145deg, #7e91aa, #52647d);
+    color: white;
+    box-shadow: 0 5px 0 #354457;
+}
+
+/* Igual */
+button.equals {
+    grid-row: span 2;
+    height: auto;
+    background: linear-gradient(145deg, #47bd83, #218653);
+    color: white;
+    box-shadow: 0 5px 0 #155b37;
+}
+
+/* Cero */
+button.zero {
+    grid-column: span 2;
+}
